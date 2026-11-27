@@ -518,7 +518,7 @@ function VoteDetail({ id }) {
   )
 }
 
-/* ---------- Atividades do clube ---------- */
+/* ---------- Grupos ---------- */
 
 export function Activities() {
   const { db, mutate, toast } = useStore()
@@ -531,11 +531,11 @@ export function Activities() {
     mutate(
       (d) => {
         d.activities.unshift({ id: uid('at'), ...f, vagas: Number(f.vagas), inscritos: [] })
-        notifyAll(d, 'Nova atividade no clube', `${f.titulo} · ${f.quando}`, 'morador/atividades')
+        notifyAll(d, 'Novo grupo no condomínio', `${f.titulo} · ${f.quando}`, 'morador/atividades')
       },
-      { acao: 'Criou atividade', alvo: f.titulo },
+      { acao: 'Criou grupo', alvo: f.titulo },
     )
-    toast('Atividade criada e divulgada')
+    toast('Grupo criado e divulgado')
     setOpen(false)
   }
   const act = view && db.activities.find((a) => a.id === view)
@@ -544,11 +544,11 @@ export function Activities() {
     <>
       <PageHeader
         overline="Comunicação"
-        title="Atividades do clube"
-        lead="Esportes, jogos, cultura, festas e bem-estar com inscrição pelo app."
+        title="Grupos"
+        lead="Grupos de esporte, jogos, cultura e bem-estar, com inscrição pelo app."
         actions={
           <Button variant="gold" icon={Plus} onClick={() => setOpen(true)}>
-            Nova atividade
+            Novo grupo
           </Button>
         }
       />
@@ -594,7 +594,7 @@ export function Activities() {
       <Modal
         open={open}
         onClose={() => setOpen(false)}
-        title="Nova atividade"
+        title="Novo grupo"
         footer={
           <>
             <Button variant="ghost" onClick={() => setOpen(false)}>

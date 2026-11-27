@@ -83,7 +83,7 @@ export function Inicio() {
           <section>
             <SectionTitle action={<a href={href('morador/agenda')} className="text-[0.8rem] font-semibold text-brand-700 hover:underline">Agenda completa</a>}>Hoje no Aquarius</SectionTitle>
             <Card className="space-y-2.5">
-              {todayEvents.length === 0 && <p className="text-[0.88rem] text-ink-500">Sem coletas ou atividades hoje.</p>}
+              {todayEvents.length === 0 && <p className="text-[0.88rem] text-ink-500">Sem coletas ou encontros de grupo hoje.</p>}
               {todayEvents.map((e) => {
                 const st = AGENDA_STYLE[e.tipo]
                 return (

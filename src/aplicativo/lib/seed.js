@@ -198,7 +198,7 @@ export function createSeed() {
     },
     {
       id: 'n6', titulo: 'Campeonato de truco: inscrições abertas', categoria: 'Evento', data: at(2, '08:00'), autor: 'Comissão de Eventos', status: 'agendado',
-      resumo: 'Duplas, no salão do clube. Inscrição pelo app em Atividades.',
+      resumo: 'Duplas, no salão do clube. Inscrição pelo app em Grupos.',
       conteudo: 'Inscrições abertas para o 1º Campeonato de Truco do Aquarius. Premiação para as três primeiras duplas.',
       anexos: [], exigeConfirmacao: false, leituras: [],
     },
@@ -376,38 +376,56 @@ export function createSeed() {
     ],
   }
 
-  /* Clubes: criados pelos moradores ou pela administração. `minimo` é quantas pessoas o clube
+  /* Grupos: criados pelos moradores ou pela administração. `minimo` é quantas pessoas o grupo
      precisa para começar; `custo` é mensal (0 = gratuito). */
   const activities = [
     {
-      id: 'at1', titulo: 'Clube do livro', categoria: 'Cultura', descricao: 'Um livro por mês e um café para conversar sobre ele.',
+      id: 'at1', titulo: 'Clube do livro', categoria: 'Cultura', descricao: 'Um livro por mês e um café para conversar sobre ele.', sobre: 'A cada mês o grupo escolhe um livro por votação e se encontra no primeiro sábado para conversar sobre ele, com café e bolo por conta de quem recebe. Não precisa ter terminado a leitura para participar: a ideia é trocar impressões, conhecer os vizinhos e descobrir novos autores. Os livros podem ser emprestados entre os participantes.',
       onde: 'casa', local: 'Casa da Helena · Lázaro Ferreira Pinto, 33', quando: '1º sábado do mês · 10h',
       custo: 0, custoInfo: '', minimo: 5, vagas: 15, inscritos: ['p1', 'p10', 'p12', 'p17', 'p19', 'p22'], responsavel: 'Helena Ribeiro', organizadorId: 'p10', criadoEm: at(-40),
     },
     {
-      id: 'at2', titulo: 'Clube do truco', categoria: 'Jogos', descricao: 'Partidas em duplas toda sexta. Iniciantes são bem-vindos.',
+      id: 'at2', titulo: 'Clube do truco', categoria: 'Jogos', descricao: 'Partidas em duplas toda sexta. Iniciantes são bem-vindos.', sobre: 'Partidas de truco paulista em duplas, toda sexta à noite no salão do clube. As duplas são sorteadas a cada rodada, então dá para ir sozinho. Quem nunca jogou aprende na hora: sempre tem alguém para ensinar as regras. Baralhos e marcadores ficam guardados no salão.',
       onde: 'salao', local: 'Salão do clube', quando: 'Sextas · 19h',
       custo: 0, custoInfo: '', minimo: 8, vagas: 32, inscritos: ['p11', 'p14', 'p9', 'p21', 'p7'], responsavel: 'Marcos Tavares', organizadorId: 'p11', criadoEm: at(-6),
     },
     {
-      id: 'at3', titulo: 'Aulas de jiu-jitsu', categoria: 'Esporte', descricao: 'Turma para adultos e adolescentes, com professor faixa preta. Kimono por conta do aluno.',
+      id: 'at3', titulo: 'Aulas de jiu-jitsu', categoria: 'Esporte', descricao: 'Turma para adultos e adolescentes, com professor faixa preta. Kimono por conta do aluno.', sobre: 'Aulas de jiu-jitsu com o Prof. Marcelo, faixa preta, para adultos e adolescentes a partir de 14 anos. Os treinos trabalham defesa pessoal, condicionamento e disciplina, respeitando o ritmo de cada aluno. Os tatames são do professor; o kimono é por conta do aluno, e nas primeiras aulas pode treinar de camiseta e calça de moletom.',
       onde: 'salao', local: 'Salão do clube', quando: 'Ter e qui · 19h30',
       custo: 120, custoInfo: 'por mês, pago direto ao professor', minimo: 10, vagas: 20, inscritos: ['p2', 'p16', 'p23', 'p18', 'p8', 'p20'], responsavel: 'Prof. Marcelo', organizadorId: 'p16', criadoEm: at(-3),
     },
     {
-      id: 'at4', titulo: 'Hidroginástica', categoria: 'Bem-estar', descricao: 'Exercícios leves na água, para todas as idades.',
+      id: 'at4', titulo: 'Hidroginástica', categoria: 'Bem-estar', descricao: 'Exercícios leves na água, para todas as idades.', sobre: 'Aulas de hidroginástica com a Prof.ª Carla, na piscina do clube, às terças e quintas de manhã. Exercícios de baixo impacto, bons para articulações, circulação e condicionamento, indicados para todas as idades. Traga touca e toalha; a piscina é aquecida pelo sol, então vale chegar alguns minutos antes.',
       onde: 'area', local: 'Piscina', quando: 'Ter e qui · 8h',
       custo: 60, custoInfo: 'por mês', minimo: 6, vagas: 20, inscritos: ['p10', 'p12', 'p17', 'p19', 'p22', 'p8', 'p15'], responsavel: 'Prof.ª Carla', organizadorId: null, criadoEm: at(-120),
     },
     {
-      id: 'at5', titulo: 'Futebol de domingo', categoria: 'Esporte', descricao: 'Pelada aberta no campo, times sorteados na hora.',
+      id: 'at5', titulo: 'Futebol de domingo', categoria: 'Esporte', descricao: 'Pelada aberta no campo, times sorteados na hora.', sobre: 'Pelada aberta no campo de futebol todo domingo de manhã. Os times são sorteados na hora entre quem chegou, e cada partida dura 15 minutos ou 2 gols. Vale para todas as idades a partir de 14 anos. Traga água e chuteira society ou tênis.',
       onde: 'area', local: 'Campo de futebol', quando: 'Domingos · 8h',
       custo: 0, custoInfo: '', minimo: 10, vagas: 30, inscritos: ['p2', 'p7', 'p9', 'p11', 'p16', 'p23', 'p14', 'p21', 'p18', 'p6', 'p5', 'p20'], responsavel: 'Thiago Araújo', organizadorId: 'p16', criadoEm: at(-200),
     },
     {
-      id: 'at6', titulo: 'Dominó, dama e xadrez', categoria: 'Jogos', descricao: 'Tarde de jogos de tabuleiro para a melhor idade (e quem mais quiser).',
+      id: 'at6', titulo: 'Dominó, dama e xadrez', categoria: 'Jogos', descricao: 'Tarde de jogos de tabuleiro para a melhor idade (e quem mais quiser).', sobre: 'Tarde de jogos de tabuleiro na casa do Jorge, toda quarta. Tem dominó, damas e xadrez, e quem quiser pode levar outros jogos. O grupo nasceu para a melhor idade, mas é aberto a todos, inclusive para quem quer aprender a jogar xadrez.',
       onde: 'casa', local: 'Casa do Jorge · Benedita Maria de Jesus, 18', quando: 'Quartas · 16h',
       custo: 0, custoInfo: '', minimo: 4, vagas: 12, inscritos: ['p9', 'p21'], responsavel: 'Jorge Batista', organizadorId: 'p21', criadoEm: at(-2),
+    },
+    {
+      id: 'at7', titulo: 'Caminhada', categoria: 'Esporte', descricao: 'Volta pelas ruas do Aquarius e em torno do lago, no ritmo de cada um.',
+      sobre: 'Saímos juntos da portaria e fazemos um percurso de cerca de 5 km pelas ruas do Aquarius, passando pelo lago. O ritmo é de conversa: ninguém fica para trás, e quem quiser pode fazer só metade do caminho. Use tênis confortável, leve água e, se tiver, um boné. Em dia de chuva forte a caminhada é cancelada pelo grupo.',
+      onde: 'area', local: 'Saída da portaria · volta do lago', quando: 'Ter, qui e sáb · 6h30',
+      custo: 0, custoInfo: '', minimo: 4, vagas: 0, inscritos: ['p10', 'p12', 'p15', 'p19', 'p22', 'p17', 'p6'], responsavel: 'Sílvia Araújo', organizadorId: 'p15', criadoEm: at(-30),
+    },
+    {
+      id: 'at8', titulo: 'Exercícios ao ar livre', categoria: 'Esporte', descricao: 'Treino funcional no gramado, com peso do corpo e elásticos.',
+      sobre: 'Treino funcional de 50 minutos no gramado ao lado da quadra, com exercícios de força, equilíbrio e alongamento usando o peso do corpo e elásticos. As séries são adaptadas para iniciantes e para quem já treina. Traga um colchonete ou uma toalha grande e água. O valor é dividido entre os participantes para pagar o personal.',
+      onde: 'area', local: 'Gramado ao lado da quadra', quando: 'Seg, qua e sex · 7h',
+      custo: 80, custoInfo: 'por mês, pago direto ao personal', minimo: 6, vagas: 15, inscritos: ['p2', 'p8', 'p16', 'p23'], responsavel: 'Daniel Moura', organizadorId: 'p23', criadoEm: at(-4),
+    },
+    {
+      id: 'at9', titulo: 'Yoga', categoria: 'Bem-estar', descricao: 'Aula de yoga para iniciantes, com respiração e relaxamento.',
+      sobre: 'Aula de hatha yoga para iniciantes e praticantes, aos sábados de manhã. A aula combina posturas, respiração e um relaxamento final, ajudando na flexibilidade, na postura e no estresse do dia a dia. Em dia de sol é feita no gramado perto do lago; com chuva, no salão do clube. Traga seu tapete de yoga e uma blusa leve.',
+      onde: 'area', local: 'Gramado do lago (com chuva, no salão do clube)', quando: 'Sábados · 8h',
+      custo: 40, custoInfo: 'por mês', minimo: 6, vagas: 20, inscritos: ['p1', 'p6', 'p10', 'p12', 'p17', 'p19', 'p22', 'p8'], responsavel: 'Patrícia Moura', organizadorId: 'p22', criadoEm: at(-15),
     },
   ]
 
@@ -499,9 +517,12 @@ export function createSeed() {
     { id: 'sc1', titulo: 'Coleta de lixo', tipo: 'lixo', dias: [2, 4, 6], horario: 'A partir das 7h', dica: 'Coloque os sacos bem fechados na lixeira da frente até as 7h.' },
     { id: 'sc2', titulo: 'Coleta de reciclagem', tipo: 'reciclagem', dias: [6], horario: 'A partir das 8h', dica: 'Separe papel, plástico, metal e vidro limpos. Vidro quebrado embrulhado em jornal.' },
     { id: 'sc3', titulo: 'Recolhimento de podas', tipo: 'poda', dias: [1], horario: 'Das 8h às 16h', dica: 'Deixe os galhos amarrados na calçada até as 8h. Entulho de obra não é recolhido.' },
-    { id: 'sc4', titulo: 'Hidroginástica', tipo: 'atividade', dias: [2, 4], horario: '8h · Piscina', dica: 'Inscrição em Atividades.' },
+    { id: 'sc4', titulo: 'Hidroginástica', tipo: 'atividade', dias: [2, 4], horario: '8h · Piscina', dica: 'Inscrição em Grupos.' },
     { id: 'sc5', titulo: 'Piscina fechada para manutenção', tipo: 'aviso', dias: [1], horario: 'Dia todo', dica: '' },
-    { id: 'sc6', titulo: 'Futebol de domingo', tipo: 'atividade', dias: [0], horario: '8h · Campo de futebol', dica: 'Inscrição em Atividades.' },
+    { id: 'sc6', titulo: 'Futebol de domingo', tipo: 'atividade', dias: [0], horario: '8h · Campo de futebol', dica: 'Inscrição em Grupos.' },
+    { id: 'sc7', titulo: 'Caminhada', tipo: 'atividade', dias: [2, 4, 6], horario: '6h30 · Saída da portaria', dica: 'Inscrição em Grupos.' },
+    { id: 'sc8', titulo: 'Exercícios ao ar livre', tipo: 'atividade', dias: [1, 3, 5], horario: '7h · Gramado ao lado da quadra', dica: 'Inscrição em Grupos.' },
+    { id: 'sc9', titulo: 'Yoga', tipo: 'atividade', dias: [6], horario: '8h · Gramado do lago', dica: 'Inscrição em Grupos.' },
   ]
 
   const contacts = [

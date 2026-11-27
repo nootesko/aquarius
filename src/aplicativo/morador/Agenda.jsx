@@ -10,7 +10,7 @@ export const AGENDA_STYLE = {
   lixo: { icon: Trash2, cls: 'bg-brand-100 text-brand-600', label: 'Lixo' },
   reciclagem: { icon: Recycle, cls: 'bg-brand-100 text-brand-600', label: 'Reciclagem' },
   poda: { icon: Leaf, cls: 'bg-brand-100 text-brand-600', label: 'Podas' },
-  atividade: { icon: Trophy, cls: 'bg-brand-50 text-brand-700', label: 'Atividade' },
+  atividade: { icon: Trophy, cls: 'bg-brand-50 text-brand-700', label: 'Grupo' },
   aviso: { icon: TriangleAlert, cls: 'bg-gold-400 text-navy-900', label: 'Aviso' },
   reserva: { icon: CalendarCheck2, cls: 'bg-gold-400 text-navy-900', label: 'Sua reserva' },
   agua: { icon: Droplets, cls: 'bg-brand-50 text-brand-700', label: 'Aviso' },
@@ -35,7 +35,7 @@ export function Agenda() {
 
   return (
     <>
-      <PageHeader overline="Agenda" title="Agenda da semana" lead="Coleta de lixo, reciclagem, podas, atividades do clube e as suas reservas." />
+      <PageHeader overline="Agenda" title="Agenda da semana" lead="Coleta de lixo, reciclagem, podas, encontros dos grupos e as suas reservas." />
 
       {/* Rotina fixa */}
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
@@ -103,7 +103,7 @@ export function Agenda() {
       <Card>
         <p className="display mb-4 text-[1.2rem] text-ink-900 first-letter:uppercase">{fmtDateLong(sel)}</p>
         {events.length === 0 ? (
-          <Notice>Nenhuma coleta ou atividade programada para este dia.</Notice>
+          <Notice>Nenhuma coleta ou encontro de grupo neste dia.</Notice>
         ) : (
           <ul className="space-y-3">
             {events.map((e) => {

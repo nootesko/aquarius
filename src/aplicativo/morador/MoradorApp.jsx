@@ -17,7 +17,7 @@ import { Transparencia } from './Transparencia.jsx'
 import { Obras } from './Obras.jsx'
 import { Solicitacoes } from './Solicitacoes.jsx'
 import { Contatos, Pets, Seguranca } from './Comunidade.jsx'
-import { Clubes } from './Clubes.jsx'
+import { Grupos } from './Grupos.jsx'
 import { Boletos } from './Boletos.jsx'
 
 const PAGES = {
@@ -28,7 +28,7 @@ const PAGES = {
   comunicados: Comunicados,
   votacoes: Votacoes,
   autorizacoes: Autorizacoes,
-  atividades: Clubes,
+  atividades: Grupos,
   boletos: Boletos,
   transparencia: Transparencia,
   obras: Obras,
@@ -71,7 +71,7 @@ export default function MoradorApp({ parts }) {
         { id: 'reservas', label: 'Reservas', icon: CalendarCheck2, badge: todayRes },
         { id: 'comunicados', label: 'Comunicados', short: 'Avisos', icon: Megaphone, badge: unread },
         { id: 'votacoes', label: 'Votações', icon: Vote, badge: openVotes },
-        { id: 'atividades', label: 'Clubes', icon: Trophy },
+        { id: 'atividades', label: 'Grupos', icon: Trophy },
       ],
     },
     {

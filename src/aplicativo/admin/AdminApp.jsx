@@ -67,7 +67,7 @@ export default function AdminApp({ parts }) {
       items: [
         { id: 'comunicados', label: 'Comunicados', icon: Megaphone },
         { id: 'votacoes', label: 'Votações', icon: Vote },
-        { id: 'atividades', label: 'Atividades do clube', short: 'Atividades', icon: Activity },
+        { id: 'atividades', label: 'Grupos', short: 'Grupos', icon: Activity },
       ],
     },
     {

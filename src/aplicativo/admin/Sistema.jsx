@@ -32,7 +32,7 @@ export function Reports() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Reservas no período" value={valid.length} />
         <Stat label="Solicitações resolvidas" value={`${resolvidas}/${db.requests.length}`} tone="green" />
-        <Stat label="Atividades com inscrição" value={db.activities.reduce((s, a) => s + a.inscritos.length, 0)} tone="navy" hint="inscrições no total" />
+        <Stat label="Inscrições em grupos" value={db.activities.reduce((s, a) => s + a.inscritos.length, 0)} tone="navy" hint="inscrições no total" />
       </div>
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Card>
